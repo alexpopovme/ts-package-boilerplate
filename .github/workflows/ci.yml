@@ -1,0 +1,28 @@
+# CI is temporarily disabled until the project is ready for automated runs.
+# name: Checks
+#
+# on:
+#   push:
+#   pull_request:
+#
+# jobs:
+#   check:
+#     name: Node.js ${{ matrix.node-version }}
+#     runs-on: ubuntu-latest
+#     strategy:
+#       matrix:
+#         node-version: [22, 24]
+#     steps:
+#       - name: Check out repository
+#         uses: actions/checkout@v4
+#       - name: Set up pnpm
+#         uses: pnpm/action-setup@v4
+#       - name: Set up Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: ${{ matrix.node-version }}
+#           cache: pnpm
+#       - name: Install dependencies
+#         run: pnpm install --frozen-lockfile
+#       - name: Check project
+#         run: pnpm check
